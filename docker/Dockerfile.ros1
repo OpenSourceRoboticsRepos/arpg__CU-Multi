@@ -1,0 +1,14 @@
+# CU-Multi ROS 1 converter (dataset_tools/ros1/conversion_scripts/make_ros1_bag.py) on Noetic.
+# Upstream Dockerfile_ros1 is broken (see CLAUDE.md); this is a minimal working equivalent.
+#
+#   docker build --progress=plain -f docker/Dockerfile.ros1 -t osrr/arpg__cu-multi:ros1 .
+#   docker run --rm --name osrr_cumulti_ros1 -e ROS_DOMAIN_ID=197 osrr/arpg__cu-multi:ros1
+#   (roscore runs on port 11300+ROS_DOMAIN_ID inside the container)
+FROM ros:noetic-ros-base-focal
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3-numpy python3-scipy python3-tqdm ros-noetic-rosbag ros-noetic-tf2-msgs ros-noetic-sensor-msgs \
+    && rm -rf /var/lib/apt/lists/*
+COPY . /root/CU-Multi
+WORKDIR /root
+CMD ["bash", "/root/CU-Multi/docker/run_demo_ros1.bash"]
