@@ -93,7 +93,8 @@ size: 98.6 MB  messages: 120
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/arpg__CU-Multi
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arpg__CU-Multi.git
+cd arpg__CU-Multi
 docker build --progress=plain -t osrr/arpg__cu-multi:demo .
 docker run --rm --name osrr_cumulti -e ROS_DOMAIN_ID=197 -v $PWD/out:/root/out osrr/arpg__cu-multi:demo
 docker build --progress=plain -f docker/Dockerfile.ros1 -t osrr/arpg__cu-multi:ros1 .
