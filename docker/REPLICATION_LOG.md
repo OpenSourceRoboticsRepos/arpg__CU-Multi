@@ -4,23 +4,23 @@ year: 2026
 repo: arpg__CU-Multi
 url: https://github.com/arpg/CU-Multi
 commit: 705d497
-paper: CU-Multi: A Dataset for Multi-Robot Collaborative Perception
+paper: "CU-Multi: A Dataset for Multi-Robot Collaborative Perception"
 languages: Python, C++ (PCL/VTK)
 ros: ROS 2 Humble, ROS 1 Noetic
-upstream_docker: ros2 Dockerfile_ROS2 works (converter verified in it); ros1 Dockerfile_ros1 broken (pip install of openai/langchain/... fails on Python 3.8: jiter>=0.10 unavailable)
+upstream_docker: "ros2 Dockerfile_ROS2 works (converter verified in it); ros1 Dockerfile_ros1 broken (pip install of openai/langchain/... fails on Python 3.8: jiter>=0.10 unavailable)"
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/Dockerfile.ros1, docker/run_demo.bash, docker/run_demo_ros1.bash, docker/make_synthetic_dataset.py, docker/verify_ros2_bag.py, docker/verify_ros1_bag.py, docker/vis_demo/{CMakeLists.txt,vis_demo.cpp}
 base_image: ros:humble (demo), ros:noetic-ros-base-focal (ros1)
-gpu_required: no
+gpu_required: "no"
 data: synthetic (40-scan Ouster-like sequence in the CU-Multi layout); real dataset only via Globus with account login
 demo: synthetic sequence -> upstream make_ros2_bag.py / make_ros1_bag.py -> bag read back and checked bit-exact; upstream vis toolkit built, test_visualization run under Xvfb, headless driver accumulates a world map with the toolkit classes and saves PNG/PCD
 run_command: docker build --progress=plain -t osrr/arpg__cu-multi:demo . && docker run --rm --name osrr_cumulti -e ROS_DOMAIN_ID=197 osrr/arpg__cu-multi:demo ; docker build -f docker/Dockerfile.ros1 -t osrr/arpg__cu-multi:ros1 . && docker run --rm --name osrr_cumulti_ros1 -e ROS_DOMAIN_ID=197 osrr/arpg__cu-multi:ros1
 result: partial
-result_detail: real data not obtainable without a Globus account; on synthetic data ROS2 bag 160 msgs and ROS1 bag 120 msgs, 40/40 clouds bit-identical, semantic/TF checks OK; vis toolkit builds, test_visualization loads 40 poses/40 scans; 1.92 M-pt map rendered to PNG; [demo] RESULT: PASS and [demo-ros1] RESULT: PASS
+result_detail: "real data not obtainable without a Globus account; on synthetic data ROS2 bag 160 msgs and ROS1 bag 120 msgs, 40/40 clouds bit-identical, semantic/TF checks OK; vis toolkit builds, test_visualization loads 40 poses/40 scans; 1.92 M-pt map rendered to PNG; [demo] RESULT: PASS and [demo-ros1] RESULT: PASS"
 fixes: no anonymous data -> synthetic sequence generator in the layout the scripts read; hard-coded DATASET_PATH in toolkit CMakeLists -> symlink in container; upstream ros1 Dockerfile broken -> minimal docker/Dockerfile.ros1; PCLVisualizer::spinOnce segfaults (XPending) with PCL 1.12/VTK 9.1 under Xvfb -> driver renders via RenderWindow::Render(); scipy 1.3 on Focal lacks Rotation.as_matrix -> generator uses numpy
 image_size: 3.06 GB (demo), 2.42 GB (ros1)
 build_minutes: 10
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
